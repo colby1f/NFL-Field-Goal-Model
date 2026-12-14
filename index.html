@@ -47,6 +47,22 @@ svg{width:100%;height:auto;display:block;margin-top:16px}
 details{margin-top:18px;font-size:14px;color:var(--mute)}
 summary{cursor:pointer;font-weight:600;color:var(--ink)}
 button.file,.file-btn{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tabs button:focus-visible,.lbrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb{list-style:none;margin:12px 0 0;padding:0}
+.lbrow{display:grid;grid-template-columns:28px minmax(0,1fr) 84px minmax(70px,150px);gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:9px 4px;cursor:pointer}
+.lbrow:hover{background:var(--bg)}
+.lbrank{color:var(--mute);font-variant-numeric:tabular-nums}
+.lbname small{display:block;color:var(--mute);font-size:12px}
+.lbval{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.lbbar{position:relative;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.lbbar i{position:absolute;top:0;bottom:0}
+.lbbar i.pos{background:var(--accent)}.lbbar i.neg{background:var(--bad)}
+.lbbar:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--mute)}
+input[type=range]{padding:0;border:0;background:none}
 </style>
 </head>
 <body>
@@ -54,6 +70,11 @@ button.file,.file-btn{font:inherit;background:var(--bg);color:var(--ink);border:
 <h1>Field goal probability</h1>
 <p class="sub">Enter the kick and the conditions to get the chance it goes through. The estimate combines a block model with a make-if-not-blocked model, plus an optional kicker adjustment, all fit to real NFL kicks.</p>
 <div class="banner" id="banner"></div>
+<div class="tabs" role="tablist">
+<button id="tab-calc" role="tab" aria-selected="true" aria-controls="view-calc">Calculator</button>
+<button id="tab-lb" role="tab" aria-selected="false" aria-controls="view-lb">Kicker leaderboard</button>
+</div>
+<div id="view-calc">
 <div class="grid">
 <section class="panel" aria-label="Kick inputs">
 <label for="dmode">Distance is entered as</label>
@@ -96,6 +117,16 @@ button.file,.file-btn{font:inherit;background:var(--bg);color:var(--ink);border:
 <table id="evt"></table>
 <p>The kicker adjustment helps only slightly: most of the accuracy comes from distance, the season trend, and weather. Predictions in the 85 to 95% range have matched actual results closely, while very low probabilities (under 50%) were overconfident, so treat long kicks as rough.</p>
 <p id="dnote"></p></details>
+</section>
+</div>
+</div>
+<div id="view-lb" hidden>
+<section class="panel" aria-label="Kicker leaderboard">
+<h2 style="margin:0 0 6px;font-size:22px">Kicker leaderboard</h2>
+<p class="sub" id="lbintro"></p>
+<div style="max-width:420px"><label for="lbdist">Distance to rate kickers on: <span id="lbdv">45</span> yards</label>
+<input id="lbdist" type="range" min="20" max="60" value="45" step="1"></div>
+<ol class="lb" id="lblist"></ol>
 </section>
 </div>
 </main>
@@ -182,6 +213,35 @@ function chart(c,adj,k,pt){
  s+='<circle class="dot" cx="'+X(dd)+'" cy="'+Y(Math.max(0.2,pt))+'" r="7"/>';
  $("chart").innerHTML=s;
 }
+function showTab(name){
+ var calc=name==="calc";
+ $("view-calc").hidden=!calc;$("view-lb").hidden=calc;
+ $("tab-calc").setAttribute("aria-selected",calc);$("tab-lb").setAttribute("aria-selected",!calc);
+}
+function buildLB(){
+ var c={indoor:false,temp:60,wind:0,precip:false,season:MODEL.season_ref},d=parseInt($("lbdist").value,10)||45,base=total(d,c,0),cur=MODEL.data_through;
+ $("lbdv").textContent=d;
+ var rows=MODEL.kickers.filter(function(k){return k.last===cur}).map(function(k){return {k:k,r:(total(d,c,kickAdj(k))-base)*100}});
+ rows.sort(function(a,b){return b.r-a.r});
+ var max=Math.max.apply(null,rows.map(function(x){return Math.abs(x.r)}).concat([0.1]));
+ $("lbintro").textContent=rows.length+" kickers who have kicked in "+cur+" (a partial season so far). The rating is how many percentage points more or less likely the kicker is to make a "+d+"-yard kick than an average kicker, in mild, calm weather. Ratings are pulled toward zero for kickers with little recent data, and the differences are small, so treat close ratings as ties. The order stays the same at every distance, because the model applies a kicker’s edge the same way at all distances; only the size of the point gaps changes. Click a kicker to load them into the calculator.";
+ var ol=$("lblist");ol.innerHTML="";
+ rows.forEach(function(x,i){
+  var li=document.createElement("li"),b=document.createElement("button");b.className="lbrow";b.type="button";
+  var rk=document.createElement("span");rk.className="lbrank";rk.textContent=i+1;
+  var nm=document.createElement("span");nm.className="lbname";nm.textContent=x.k.name;
+  var sm=document.createElement("small");sm.textContent=x.k.team+(x.k.attempts<MODEL.low_data_n?" · limited data":"");nm.appendChild(sm);
+  var v=document.createElement("span");v.className="lbval";v.textContent=(x.r>=0?"+":"−")+Math.abs(x.r).toFixed(1)+" pts";
+  var bar=document.createElement("span");bar.className="lbbar";var fill=document.createElement("i"),w=Math.abs(x.r)/max*50;
+  fill.className=x.r>=0?"pos":"neg";fill.style.width=w+"%";fill.style.left=(x.r>=0?50:50-w)+"%";bar.appendChild(fill);
+  b.appendChild(rk);b.appendChild(nm);b.appendChild(v);b.appendChild(bar);
+  b.addEventListener("click",function(){$("kicker").value=label(x.k);showTab("calc");update();window.scrollTo(0,0)});
+  li.appendChild(b);ol.appendChild(li);
+ });
+}
+$("tab-calc").addEventListener("click",function(){showTab("calc")});
+$("tab-lb").addEventListener("click",function(){showTab("lb")});
+$("lbdist").addEventListener("input",buildLB);
 ["dmode","dist","roof","surf","temp","wind","precip","season","kicker"].forEach(function(i){$(i).addEventListener("input",update);$(i).addEventListener("change",update)});
 $("stad").addEventListener("change",function(){
  var v=$("stad").value;if(v==="")return;var x=MODEL.stadiums[+v];
@@ -189,7 +249,7 @@ $("stad").addEventListener("change",function(){
  $("shint").textContent=x.retractable?"Retractable roof: set the roof to open or closed for the game you have in mind.":"Choosing a stadium fills in the roof and surface. Surface and altitude showed no measurable effect in the data.";update();
 });
 ["roof","surf"].forEach(function(i){$(i).addEventListener("change",function(){var v=$("stad").value;if(v===""){return}var x=MODEL.stadiums[+v];if((i==="roof"&&$("roof").value!==x.roof&&!x.retractable)||(i==="surf"&&$("surf").value!==x.surf))$("stad").value=""})});
-setup();update();
+setup();buildLB();update();
 </script>
 </body>
 </html>
