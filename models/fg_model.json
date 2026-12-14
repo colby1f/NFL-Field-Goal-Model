@@ -1,0 +1,2235 @@
+{
+ "trained": true,
+ "built": "2026-11-20",
+ "data_through": 2026,
+ "data_note": "nflverse play-by-play 2001-2026 (2026 partial season)",
+ "n_kicks": 26379,
+ "intercept": 2.3338380183634975,
+ "b_dist": -1.1808472571267064,
+ "b_dist2": 0.26014878629352484,
+ "b_hinge50": -0.4846495790118126,
+ "dist_ref": 40,
+ "wind_per_mph": -0.012305338016688538,
+ "cold_per_10deg": -0.14498734669523022,
+ "cold_ref": 50,
+ "precip": -0.09650156770995236,
+ "season_ref": 2026,
+ "b_season": 0.3879142014963848,
+ "turf": 0,
+ "altitude": 0,
+ "block": {
+  "intercept": -4.092511288776236,
+  "b_dist": 0.49943566600195977,
+  "dist_ref": 40
+ },
+ "decay": 0.3,
+ "shrink_k": 300,
+ "low_data_n": 40,
+ "range": {
+  "dist": [
+   18,
+   67
+  ],
+  "temp": [
+   -6,
+   104
+  ],
+  "wind": [
+   0,
+   30
+  ],
+  "season": [
+   2001,
+   2026
+  ]
+ },
+ "eval": [
+  {
+   "model": "Baseline: distance only, one stage",
+   "log_loss": 0.3769,
+   "brier": 0.1175
+  },
+  {
+   "model": "Full model, average kicker",
+   "log_loss": 0.3667,
+   "brier": 0.1142
+  },
+  {
+   "model": "Full model + kicker adjustment",
+   "log_loss": 0.3665,
+   "brier": 0.1141
+  }
+ ],
+ "kickers": [
+  {
+   "id": "00-0021080",
+   "name": "Aaron Elling",
+   "team": "BAL",
+   "first": 2003,
+   "last": 2005,
+   "raw_attempts": 28,
+   "attempts": 0.0,
+   "effect": -1.2611
+  },
+  {
+   "id": "00-0027405",
+   "name": "Aaron Pettrey",
+   "team": "CIN",
+   "first": 2010,
+   "last": 2010,
+   "raw_attempts": 4,
+   "attempts": 0.0,
+   "effect": -6.7844
+  },
+  {
+   "id": "00-0016919",
+   "name": "Adam Vinatieri",
+   "team": "IND",
+   "first": 2001,
+   "last": 2019,
+   "raw_attempts": 606,
+   "attempts": 13.6,
+   "effect": -0.0973
+  },
+  {
+   "id": "00-0032870",
+   "name": "Aldrick Rosas",
+   "team": "DET",
+   "first": 2017,
+   "last": 2021,
+   "raw_attempts": 91,
+   "attempts": 9.4,
+   "effect": -0.8687
+  },
+  {
+   "id": "00-0028058",
+   "name": "Alex Henery",
+   "team": "DET",
+   "first": 2011,
+   "last": 2014,
+   "raw_attempts": 93,
+   "attempts": 1.5,
+   "effect": -0.6604
+  },
+  {
+   "id": "00-0038402",
+   "name": "Anders Carlson",
+   "team": "NYJ",
+   "first": 2023,
+   "last": 2024,
+   "raw_attempts": 51,
+   "attempts": 22.9,
+   "effect": -0.4923
+  },
+  {
+   "id": "00-0038428",
+   "name": "Andre Szmyt",
+   "team": "CLE",
+   "first": 2025,
+   "last": 2026,
+   "raw_attempts": 51,
+   "attempts": 44.0,
+   "effect": 0.1007
+  },
+  {
+   "id": "00-0031718",
+   "name": "Andrew Franks",
+   "team": "MIA",
+   "first": 2015,
+   "last": 2016,
+   "raw_attempts": 39,
+   "attempts": 1.6,
+   "effect": -0.273
+  },
+  {
+   "id": "00-0040200",
+   "name": "Andy Borregales",
+   "team": "NE",
+   "first": 2025,
+   "last": 2026,
+   "raw_attempts": 51,
+   "attempts": 40.4,
+   "effect": -0.8993
+  },
+  {
+   "id": "00-0035145",
+   "name": "Austin Seibert",
+   "team": "WAS",
+   "first": 2019,
+   "last": 2024,
+   "raw_attempts": 85,
+   "attempts": 25.1,
+   "effect": -0.14
+  },
+  {
+   "id": "00-0040530",
+   "name": "Ben Sauls",
+   "team": "NYG",
+   "first": 2025,
+   "last": 2025,
+   "raw_attempts": 8,
+   "attempts": 5.9,
+   "effect": 1.1373
+  },
+  {
+   "id": "00-0020296",
+   "name": "Bill Gramatica",
+   "team": "MIA",
+   "first": 2001,
+   "last": 2004,
+   "raw_attempts": 48,
+   "attempts": 0.0,
+   "effect": -0.428
+  },
+  {
+   "id": "00-0020972",
+   "name": "Billy Cundiff",
+   "team": "CLE",
+   "first": 2002,
+   "last": 2014,
+   "raw_attempts": 253,
+   "attempts": 2.4,
+   "effect": -0.5238
+  },
+  {
+   "id": "00-0029576",
+   "name": "Blair Walsh",
+   "team": "SEA",
+   "first": 2012,
+   "last": 2017,
+   "raw_attempts": 192,
+   "attempts": 6.3,
+   "effect": -0.2188
+  },
+  {
+   "id": "00-0038905",
+   "name": "Blake Grupe",
+   "team": "LA",
+   "first": 2023,
+   "last": 2026,
+   "raw_attempts": 106,
+   "attempts": 59.9,
+   "effect": -0.5116
+  },
+  {
+   "id": "00-0003841",
+   "name": "Brad Daluiso",
+   "team": "LV",
+   "first": 2001,
+   "last": 2001,
+   "raw_attempts": 4,
+   "attempts": 0.0,
+   "effect": -1.2693
+  },
+  {
+   "id": "00-0032065",
+   "name": "Bradley Pinion",
+   "team": "TB",
+   "first": 2021,
+   "last": 2021,
+   "raw_attempts": 1,
+   "attempts": 0.2,
+   "effect": -2.2274
+  },
+  {
+   "id": "00-0037692",
+   "name": "Brandon Aubrey",
+   "team": "DAL",
+   "first": 2023,
+   "last": 2026,
+   "raw_attempts": 144,
+   "attempts": 90.0,
+   "effect": 0.3796
+  },
+  {
+   "id": "00-0026375",
+   "name": "Brandon Coutu",
+   "team": "BUF",
+   "first": 2011,
+   "last": 2011,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": -4.1815
+  },
+  {
+   "id": "00-0029822",
+   "name": "Brandon McManus",
+   "team": "LA",
+   "first": 2014,
+   "last": 2026,
+   "raw_attempts": 381,
+   "attempts": 89.6,
+   "effect": -0.1395
+  },
+  {
+   "id": "00-0039649",
+   "name": "Brayden Narveson",
+   "team": "TEN",
+   "first": 2024,
+   "last": 2024,
+   "raw_attempts": 14,
+   "attempts": 7.7,
+   "effect": -2.1401
+  },
+  {
+   "id": "00-0003395",
+   "name": "Brett Conway",
+   "team": "CLE",
+   "first": 2001,
+   "last": 2003,
+   "raw_attempts": 53,
+   "attempts": 0.0,
+   "effect": -0.3485
+  },
+  {
+   "id": "00-0030332",
+   "name": "Brett Maher",
+   "team": "LA",
+   "first": 2018,
+   "last": 2023,
+   "raw_attempts": 146,
+   "attempts": 31.3,
+   "effect": -0.2622
+  },
+  {
+   "id": "00-0036703",
+   "name": "Brian Johnson",
+   "team": "WAS",
+   "first": 2021,
+   "last": 2021,
+   "raw_attempts": 10,
+   "attempts": 2.2,
+   "effect": 1.2244
+  },
+  {
+   "id": "00-0038097",
+   "name": "Cade York",
+   "team": "CIN",
+   "first": 2022,
+   "last": 2024,
+   "raw_attempts": 45,
+   "attempts": 15.9,
+   "effect": -0.9186
+  },
+  {
+   "id": "00-0031203",
+   "name": "Cairo Santos",
+   "team": "CHI",
+   "first": 2014,
+   "last": 2026,
+   "raw_attempts": 342,
+   "attempts": 95.6,
+   "effect": 0.2376
+  },
+  {
+   "id": "00-0037606",
+   "name": "Caleb Shudak",
+   "team": "TEN",
+   "first": 2022,
+   "last": 2022,
+   "raw_attempts": 4,
+   "attempts": 1.2,
+   "effect": -3.9122
+  },
+  {
+   "id": "00-0030390",
+   "name": "Caleb Sturgis",
+   "team": "LAC",
+   "first": 2013,
+   "last": 2018,
+   "raw_attempts": 150,
+   "attempts": 5.8,
+   "effect": -0.3433
+  },
+  {
+   "id": "00-0039409",
+   "name": "Cam Little",
+   "team": "JAX",
+   "first": 2024,
+   "last": 2026,
+   "raw_attempts": 85,
+   "attempts": 62.6,
+   "effect": 0.4003
+  },
+  {
+   "id": "00-0037224",
+   "name": "Cameron Dicker",
+   "team": "LAC",
+   "first": 2022,
+   "last": 2026,
+   "raw_attempts": 165,
+   "attempts": 96.1,
+   "effect": 0.4423
+  },
+  {
+   "id": "00-0019766",
+   "name": "Cedric Oglesby",
+   "team": "ARI",
+   "first": 2001,
+   "last": 2001,
+   "raw_attempts": 6,
+   "attempts": 0.0,
+   "effect": -0.9256
+  },
+  {
+   "id": "00-0038567",
+   "name": "Chad Ryland",
+   "team": "ARI",
+   "first": 2023,
+   "last": 2026,
+   "raw_attempts": 114,
+   "attempts": 74.9,
+   "effect": -0.4206
+  },
+  {
+   "id": "00-0030896",
+   "name": "Chandler Catanzaro",
+   "team": "CAR",
+   "first": 2014,
+   "last": 2018,
+   "raw_attempts": 143,
+   "attempts": 7.1,
+   "effect": -0.2562
+  },
+  {
+   "id": "00-0039229",
+   "name": "Charlie Smyth",
+   "team": "NO",
+   "first": 2025,
+   "last": 2026,
+   "raw_attempts": 21,
+   "attempts": 16.9,
+   "effect": -0.4391
+  },
+  {
+   "id": "00-0035358",
+   "name": "Chase McLaughlin",
+   "team": "TB",
+   "first": 2019,
+   "last": 2026,
+   "raw_attempts": 215,
+   "attempts": 98.9,
+   "effect": 0.6328
+  },
+  {
+   "id": "00-0034913",
+   "name": "Chris Blewitt",
+   "team": "WAS",
+   "first": 2021,
+   "last": 2021,
+   "raw_attempts": 5,
+   "attempts": 0.4,
+   "effect": 1.3579
+  },
+  {
+   "id": "00-0031136",
+   "name": "Chris Boswell",
+   "team": "PIT",
+   "first": 2015,
+   "last": 2026,
+   "raw_attempts": 381,
+   "attempts": 113.6,
+   "effect": 0.2948
+  },
+  {
+   "id": "00-0036515",
+   "name": "Chris Naggar",
+   "team": "CLE",
+   "first": 2021,
+   "last": 2021,
+   "raw_attempts": 1,
+   "attempts": 0.2,
+   "effect": 1.1136
+  },
+  {
+   "id": "00-0027191",
+   "name": "Clint Stitser",
+   "team": "CIN",
+   "first": 2010,
+   "last": 2010,
+   "raw_attempts": 8,
+   "attempts": 0.1,
+   "effect": -0.3313
+  },
+  {
+   "id": "00-0030850",
+   "name": "Cody Parkey",
+   "team": "CLE",
+   "first": 2014,
+   "last": 2020,
+   "raw_attempts": 150,
+   "attempts": 11.2,
+   "effect": -0.0835
+  },
+  {
+   "id": "00-0026138",
+   "name": "Connor Barth",
+   "team": "CHI",
+   "first": 2008,
+   "last": 2017,
+   "raw_attempts": 205,
+   "attempts": 4.8,
+   "effect": -0.1798
+  },
+  {
+   "id": "00-0007308",
+   "name": "Craig Hentrich",
+   "team": "TEN",
+   "first": 2003,
+   "last": 2004,
+   "raw_attempts": 8,
+   "attempts": 0.0,
+   "effect": 0.3403
+  },
+  {
+   "id": "00-0028660",
+   "name": "Dan Bailey",
+   "team": "MIN",
+   "first": 2011,
+   "last": 2020,
+   "raw_attempts": 299,
+   "attempts": 16.6,
+   "effect": -0.3419
+  },
+  {
+   "id": "00-0026003",
+   "name": "Dan Carpenter",
+   "team": "BUF",
+   "first": 2008,
+   "last": 2016,
+   "raw_attempts": 282,
+   "attempts": 5.4,
+   "effect": 0.0431
+  },
+  {
+   "id": "00-0034161",
+   "name": "Daniel Carlson",
+   "team": "NO",
+   "first": 2018,
+   "last": 2026,
+   "raw_attempts": 273,
+   "attempts": 95.2,
+   "effect": -0.078
+  },
+  {
+   "id": "00-0020577",
+   "name": "Danny Boyd",
+   "team": "JAX",
+   "first": 2002,
+   "last": 2002,
+   "raw_attempts": 5,
+   "attempts": 0.0,
+   "effect": 1.0739
+  },
+  {
+   "id": "00-0033854",
+   "name": "Dare Ogunbowale",
+   "team": "HOU",
+   "first": 2023,
+   "last": 2023,
+   "raw_attempts": 1,
+   "attempts": 0.4,
+   "effect": 1.0217
+  },
+  {
+   "id": "00-0023635",
+   "name": "Dave Rayner",
+   "team": "BUF",
+   "first": 2005,
+   "last": 2011,
+   "raw_attempts": 90,
+   "attempts": 0.5,
+   "effect": -0.6712
+  },
+  {
+   "id": "00-0000108",
+   "name": "David Akers",
+   "team": "DET",
+   "first": 2001,
+   "last": 2013,
+   "raw_attempts": 480,
+   "attempts": 2.8,
+   "effect": -0.1466
+  },
+  {
+   "id": "00-0027119",
+   "name": "David Buehler",
+   "team": "DAL",
+   "first": 2010,
+   "last": 2010,
+   "raw_attempts": 27,
+   "attempts": 0.2,
+   "effect": -0.5067
+  },
+  {
+   "id": "00-0041145",
+   "name": "Dominic Zvada",
+   "team": "NYG",
+   "first": 2026,
+   "last": 2026,
+   "raw_attempts": 23,
+   "attempts": 23.0,
+   "effect": -0.7806
+  },
+  {
+   "id": "00-0036168",
+   "name": "Dominik Eberle",
+   "team": "DET",
+   "first": 2021,
+   "last": 2022,
+   "raw_attempts": 4,
+   "attempts": 1.0,
+   "effect": -0.3054
+  },
+  {
+   "id": "00-0001759",
+   "name": "Doug Brien",
+   "team": "CHI",
+   "first": 2001,
+   "last": 2005,
+   "raw_attempts": 83,
+   "attempts": 0.1,
+   "effect": -0.2598
+  },
+  {
+   "id": "00-0041182",
+   "name": "Drew Stevens",
+   "team": "WAS",
+   "first": 2026,
+   "last": 2026,
+   "raw_attempts": 20,
+   "attempts": 20.0,
+   "effect": 0.0135
+  },
+  {
+   "id": "00-0030098",
+   "name": "Dustin Hopkins",
+   "team": "CLE",
+   "first": 2015,
+   "last": 2024,
+   "raw_attempts": 289,
+   "attempts": 55.7,
+   "effect": -0.3069
+  },
+  {
+   "id": "00-0034173",
+   "name": "Eddy Pineiro",
+   "team": "SF",
+   "first": 2019,
+   "last": 2026,
+   "raw_attempts": 167,
+   "attempts": 74.4,
+   "effect": 0.2337
+  },
+  {
+   "id": "00-0034921",
+   "name": "Elliott Fry",
+   "team": "CIN",
+   "first": 2020,
+   "last": 2021,
+   "raw_attempts": 6,
+   "attempts": 1.3,
+   "effect": -1.0538
+  },
+  {
+   "id": "00-0036854",
+   "name": "Evan McPherson",
+   "team": "CIN",
+   "first": 2021,
+   "last": 2026,
+   "raw_attempts": 174,
+   "attempts": 78.1,
+   "effect": 0.1145
+  },
+  {
+   "id": "00-0025824",
+   "name": "Garrett Hartley",
+   "team": "CLE",
+   "first": 2008,
+   "last": 2014,
+   "raw_attempts": 112,
+   "attempts": 1.4,
+   "effect": -0.5413
+  },
+  {
+   "id": "00-0000313",
+   "name": "Gary Anderson",
+   "team": "TEN",
+   "first": 2001,
+   "last": 2004,
+   "raw_attempts": 95,
+   "attempts": 0.1,
+   "effect": 0.407
+  },
+  {
+   "id": "00-0028907",
+   "name": "Giorgio Tavecchio",
+   "team": "ATL",
+   "first": 2017,
+   "last": 2018,
+   "raw_attempts": 26,
+   "attempts": 1.8,
+   "effect": -0.0074
+  },
+  {
+   "id": "00-0026858",
+   "name": "Graham Gano",
+   "team": "NYG",
+   "first": 2009,
+   "last": 2025,
+   "raw_attempts": 422,
+   "attempts": 50.1,
+   "effect": 0.287
+  },
+  {
+   "id": "00-0034450",
+   "name": "Greg Joseph",
+   "team": "NYJ",
+   "first": 2018,
+   "last": 2024,
+   "raw_attempts": 143,
+   "attempts": 42.8,
+   "effect": -0.4825
+  },
+  {
+   "id": "00-0029621",
+   "name": "Greg Zuerlein",
+   "team": "NYJ",
+   "first": 2012,
+   "last": 2024,
+   "raw_attempts": 418,
+   "attempts": 62.4,
+   "effect": -0.2222
+  },
+  {
+   "id": "00-0033303",
+   "name": "Harrison Butker",
+   "team": "KC",
+   "first": 2017,
+   "last": 2026,
+   "raw_attempts": 343,
+   "attempts": 114.2,
+   "effect": -0.2561
+  },
+  {
+   "id": "00-0039498",
+   "name": "Harrison Mevis",
+   "team": "LA",
+   "first": 2025,
+   "last": 2026,
+   "raw_attempts": 28,
+   "attempts": 22.1,
+   "effect": -0.4816
+  },
+  {
+   "id": "00-0021347",
+   "name": "Hayden Epstein",
+   "team": "JAX",
+   "first": 2002,
+   "last": 2002,
+   "raw_attempts": 9,
+   "attempts": 0.0,
+   "effect": -2.3794
+  },
+  {
+   "id": "00-0020685",
+   "name": "J.R. Jenkins",
+   "team": "BAL",
+   "first": 2002,
+   "last": 2002,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 0.0
+  },
+  {
+   "id": "00-0019081",
+   "name": "Jake Arians",
+   "team": "BUF",
+   "first": 2001,
+   "last": 2001,
+   "raw_attempts": 21,
+   "attempts": 0.0,
+   "effect": -1.1794
+  },
+  {
+   "id": "00-0039172",
+   "name": "Jake Bates",
+   "team": "DET",
+   "first": 2024,
+   "last": 2026,
+   "raw_attempts": 81,
+   "attempts": 57.2,
+   "effect": 0.1652
+  },
+  {
+   "id": "00-0033787",
+   "name": "Jake Elliott",
+   "team": "PHI",
+   "first": 2017,
+   "last": 2026,
+   "raw_attempts": 291,
+   "attempts": 93.9,
+   "effect": -0.1123
+  },
+  {
+   "id": "00-0038562",
+   "name": "Jake Moody",
+   "team": "ATL",
+   "first": 2023,
+   "last": 2026,
+   "raw_attempts": 93,
+   "attempts": 50.2,
+   "effect": -0.5898
+  },
+  {
+   "id": "00-0019542",
+   "name": "James Tuthill",
+   "team": "WAS",
+   "first": 2002,
+   "last": 2002,
+   "raw_attempts": 16,
+   "attempts": 0.0,
+   "effect": -1.2245
+  },
+  {
+   "id": "00-0035042",
+   "name": "Jamie Gillan",
+   "team": "NYG",
+   "first": 2020,
+   "last": 2023,
+   "raw_attempts": 2,
+   "attempts": 0.6,
+   "effect": -0.5277
+  },
+  {
+   "id": "00-0004811",
+   "name": "Jason Elam",
+   "team": "ATL",
+   "first": 2001,
+   "last": 2009,
+   "raw_attempts": 286,
+   "attempts": 0.6,
+   "effect": -0.0769
+  },
+  {
+   "id": "00-0006800",
+   "name": "Jason Hanson",
+   "team": "DET",
+   "first": 2001,
+   "last": 2012,
+   "raw_attempts": 330,
+   "attempts": 1.6,
+   "effect": 0.3425
+  },
+  {
+   "id": "00-0031492",
+   "name": "Jason Myers",
+   "team": "SEA",
+   "first": 2015,
+   "last": 2026,
+   "raw_attempts": 378,
+   "attempts": 122.8,
+   "effect": 0.1513
+  },
+  {
+   "id": "00-0034794",
+   "name": "Jason Sanders",
+   "team": "NYJ",
+   "first": 2018,
+   "last": 2026,
+   "raw_attempts": 252,
+   "attempts": 89.5,
+   "effect": 0.2195
+  },
+  {
+   "id": "00-0019770",
+   "name": "Jay Feely",
+   "team": "CHI",
+   "first": 2001,
+   "last": 2014,
+   "raw_attempts": 418,
+   "attempts": 2.4,
+   "effect": 0.0646
+  },
+  {
+   "id": "00-0019253",
+   "name": "Jay Taylor",
+   "team": "TB",
+   "first": 2004,
+   "last": 2004,
+   "raw_attempts": 5,
+   "attempts": 0.0,
+   "effect": -0.2275
+  },
+  {
+   "id": "00-0021226",
+   "name": "Jeff Chandler",
+   "team": "WAS",
+   "first": 2002,
+   "last": 2004,
+   "raw_attempts": 29,
+   "attempts": 0.0,
+   "effect": -0.5898
+  },
+  {
+   "id": "00-0005113",
+   "name": "Jeff Feagles",
+   "team": "NYG",
+   "first": 2003,
+   "last": 2003,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": -19.9039
+  },
+  {
+   "id": "00-0020737",
+   "name": "Jeff Reed",
+   "team": "SF",
+   "first": 2002,
+   "last": 2010,
+   "raw_attempts": 277,
+   "attempts": 0.9,
+   "effect": -0.185
+  },
+  {
+   "id": "00-0017693",
+   "name": "Jeff Wilkins",
+   "team": "LA",
+   "first": 2001,
+   "last": 2007,
+   "raw_attempts": 236,
+   "attempts": 0.4,
+   "effect": 0.0477
+  },
+  {
+   "id": "00-0011970",
+   "name": "Joe Nedney",
+   "team": "SF",
+   "first": 2001,
+   "last": 2010,
+   "raw_attempts": 213,
+   "attempts": 0.6,
+   "effect": 0.1563
+  },
+  {
+   "id": "00-0035192",
+   "name": "Joey Slye",
+   "team": "TEN",
+   "first": 2019,
+   "last": 2026,
+   "raw_attempts": 231,
+   "attempts": 92.1,
+   "effect": 0.0154
+  },
+  {
+   "id": "00-0002655",
+   "name": "John Carney",
+   "team": "NO",
+   "first": 2001,
+   "last": 2010,
+   "raw_attempts": 262,
+   "attempts": 0.6,
+   "effect": -0.0758
+  },
+  {
+   "id": "00-0006662",
+   "name": "John Hall",
+   "team": "WAS",
+   "first": 2001,
+   "last": 2006,
+   "raw_attempts": 141,
+   "attempts": 0.1,
+   "effect": -0.1107
+  },
+  {
+   "id": "00-0009028",
+   "name": "John Kasay",
+   "team": "NO",
+   "first": 2001,
+   "last": 2011,
+   "raw_attempts": 322,
+   "attempts": 1.3,
+   "effect": 0.1742
+  },
+  {
+   "id": "00-0037542",
+   "name": "John Parker Romo",
+   "team": "ATL",
+   "first": 2024,
+   "last": 2025,
+   "raw_attempts": 26,
+   "attempts": 16.2,
+   "effect": -0.2927
+  },
+  {
+   "id": "00-0029318",
+   "name": "John Potter",
+   "team": "WAS",
+   "first": 2013,
+   "last": 2013,
+   "raw_attempts": 4,
+   "attempts": 0.1,
+   "effect": -1.1413
+  },
+  {
+   "id": "00-0028872",
+   "name": "Johnny Hekker",
+   "team": "LA",
+   "first": 2018,
+   "last": 2018,
+   "raw_attempts": 1,
+   "attempts": 0.1,
+   "effect": 1.0045
+  },
+  {
+   "id": "00-0032835",
+   "name": "Jon Brown",
+   "team": "JAX",
+   "first": 2020,
+   "last": 2020,
+   "raw_attempts": 2,
+   "attempts": 0.3,
+   "effect": -12.1678
+  },
+  {
+   "id": "00-0019343",
+   "name": "Jon Hilbert",
+   "team": "CAR",
+   "first": 2001,
+   "last": 2002,
+   "raw_attempts": 18,
+   "attempts": 0.0,
+   "effect": -1.3756
+  },
+  {
+   "id": "00-0003501",
+   "name": "Jose Cortez",
+   "team": "SF",
+   "first": 2001,
+   "last": 2005,
+   "raw_attempts": 75,
+   "attempts": 0.1,
+   "effect": -0.9521
+  },
+  {
+   "id": "00-0021940",
+   "name": "Josh Brown",
+   "team": "NYG",
+   "first": 2003,
+   "last": 2016,
+   "raw_attempts": 401,
+   "attempts": 4.4,
+   "effect": 0.4302
+  },
+  {
+   "id": "00-0032087",
+   "name": "Josh Lambo",
+   "team": "JAX",
+   "first": 2015,
+   "last": 2021,
+   "raw_attempts": 151,
+   "attempts": 11.9,
+   "effect": 0.1708
+  },
+  {
+   "id": "00-0022874",
+   "name": "Josh Scobee",
+   "team": "PIT",
+   "first": 2004,
+   "last": 2015,
+   "raw_attempts": 307,
+   "attempts": 2.9,
+   "effect": 0.0595
+  },
+  {
+   "id": "00-0039750",
+   "name": "Joshua Karty",
+   "team": "LA",
+   "first": 2024,
+   "last": 2025,
+   "raw_attempts": 53,
+   "attempts": 30.5,
+   "effect": -0.641
+  },
+  {
+   "id": "00-0039934",
+   "name": "Jude McAtamney",
+   "team": "NYG",
+   "first": 2024,
+   "last": 2025,
+   "raw_attempts": 3,
+   "attempts": 2.0,
+   "effect": 1.0277
+  },
+  {
+   "id": "00-0025547",
+   "name": "Justin Medlock",
+   "team": "CAR",
+   "first": 2007,
+   "last": 2012,
+   "raw_attempts": 12,
+   "attempts": 0.1,
+   "effect": -1.3021
+  },
+  {
+   "id": "00-0029597",
+   "name": "Justin Tucker",
+   "team": "BAL",
+   "first": 2012,
+   "last": 2024,
+   "raw_attempts": 492,
+   "attempts": 75.3,
+   "effect": 0.2008
+  },
+  {
+   "id": "00-0032726",
+   "name": "Ka'imi Fairbairn",
+   "team": "HOU",
+   "first": 2017,
+   "last": 2026,
+   "raw_attempts": 329,
+   "attempts": 124.5,
+   "effect": 0.4284
+  },
+  {
+   "id": "00-0034202",
+   "name": "Kaare Vedvik",
+   "team": "NYJ",
+   "first": 2019,
+   "last": 2019,
+   "raw_attempts": 1,
+   "attempts": 0.1,
+   "effect": -5.2796
+  },
+  {
+   "id": "00-0028787",
+   "name": "Kai Forbath",
+   "team": "LA",
+   "first": 2012,
+   "last": 2020,
+   "raw_attempts": 158,
+   "attempts": 7.7,
+   "effect": 0.1639
+  },
+  {
+   "id": "00-0001980",
+   "name": "Kris Brown",
+   "team": "LAC",
+   "first": 2001,
+   "last": 2010,
+   "raw_attempts": 275,
+   "attempts": 0.7,
+   "effect": -0.2242
+  },
+  {
+   "id": "00-0031656",
+   "name": "Kyle Brindza",
+   "team": "TB",
+   "first": 2015,
+   "last": 2015,
+   "raw_attempts": 12,
+   "attempts": 0.4,
+   "effect": -2.4366
+  },
+  {
+   "id": "00-0019778",
+   "name": "Lawrence Tynes",
+   "team": "NYG",
+   "first": 2004,
+   "last": 2012,
+   "raw_attempts": 251,
+   "attempts": 1.6,
+   "effect": -0.3209
+  },
+  {
+   "id": "00-0035758",
+   "name": "Lirim Hajrullahu",
+   "team": "CAR",
+   "first": 2021,
+   "last": 2021,
+   "raw_attempts": 5,
+   "attempts": 1.1,
+   "effect": -2.4142
+  },
+  {
+   "id": "00-0038152",
+   "name": "Lucas Havrisik",
+   "team": "GB",
+   "first": 2023,
+   "last": 2025,
+   "raw_attempts": 24,
+   "attempts": 11.1,
+   "effect": -0.738
+  },
+  {
+   "id": "00-0006223",
+   "name": "Martin Gramatica",
+   "team": "NO",
+   "first": 2001,
+   "last": 2008,
+   "raw_attempts": 148,
+   "attempts": 0.2,
+   "effect": -0.2333
+  },
+  {
+   "id": "00-0025580",
+   "name": "Mason Crosby",
+   "team": "NYG",
+   "first": 2007,
+   "last": 2023,
+   "raw_attempts": 527,
+   "attempts": 35.7,
+   "effect": -0.1005
+  },
+  {
+   "id": "00-0036469",
+   "name": "Matt Ammendola",
+   "team": "HOU",
+   "first": 2021,
+   "last": 2023,
+   "raw_attempts": 35,
+   "attempts": 10.0,
+   "effect": -2.4793
+  },
+  {
+   "id": "00-0020578",
+   "name": "Matt Bryant",
+   "team": "ATL",
+   "first": 2002,
+   "last": 2019,
+   "raw_attempts": 467,
+   "attempts": 11.0,
+   "effect": 0.505
+  },
+  {
+   "id": "00-0035269",
+   "name": "Matt Gay",
+   "team": "LV",
+   "first": 2019,
+   "last": 2026,
+   "raw_attempts": 249,
+   "attempts": 100.0,
+   "effect": -0.0694
+  },
+  {
+   "id": "00-0034479",
+   "name": "Matt McCrane",
+   "team": "PIT",
+   "first": 2018,
+   "last": 2018,
+   "raw_attempts": 12,
+   "attempts": 1.1,
+   "effect": -1.25
+  },
+  {
+   "id": "00-0023853",
+   "name": "Matt Prater",
+   "team": "BUF",
+   "first": 2007,
+   "last": 2025,
+   "raw_attempts": 525,
+   "attempts": 69.0,
+   "effect": 0.1166
+  },
+  {
+   "id": "00-0015784",
+   "name": "Matt Stover",
+   "team": "IND",
+   "first": 2001,
+   "last": 2009,
+   "raw_attempts": 288,
+   "attempts": 0.6,
+   "effect": 0.0958
+  },
+  {
+   "id": "00-0035189",
+   "name": "Matthew Wright",
+   "team": "HOU",
+   "first": 2020,
+   "last": 2025,
+   "raw_attempts": 68,
+   "attempts": 24.3,
+   "effect": 0.1879
+  },
+  {
+   "id": "00-0019019",
+   "name": "Micah Knorr",
+   "team": "DEN",
+   "first": 2003,
+   "last": 2003,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 1.0345
+  },
+  {
+   "id": "00-0007983",
+   "name": "Michael Husted",
+   "team": "KC",
+   "first": 2002,
+   "last": 2002,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 1.2637
+  },
+  {
+   "id": "00-0023234",
+   "name": "Michael Koenen",
+   "team": "ATL",
+   "first": 2005,
+   "last": 2007,
+   "raw_attempts": 13,
+   "attempts": 0.0,
+   "effect": -2.4227
+  },
+  {
+   "id": "00-0034084",
+   "name": "Mike Badgley",
+   "team": "BUF",
+   "first": 2018,
+   "last": 2025,
+   "raw_attempts": 140,
+   "attempts": 34.2,
+   "effect": -0.1578
+  },
+  {
+   "id": "00-0007622",
+   "name": "Mike Hollis",
+   "team": "BUF",
+   "first": 2001,
+   "last": 2002,
+   "raw_attempts": 61,
+   "attempts": 0.0,
+   "effect": -0.3488
+  },
+  {
+   "id": "00-0023482",
+   "name": "Mike Nugent",
+   "team": "ARI",
+   "first": 2005,
+   "last": 2020,
+   "raw_attempts": 335,
+   "attempts": 8.5,
+   "effect": -0.237
+  },
+  {
+   "id": "00-0022017",
+   "name": "Mike Scifres",
+   "team": "LAC",
+   "first": 2011,
+   "last": 2011,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 1.189
+  },
+  {
+   "id": "00-0016830",
+   "name": "Mike Vanderjagt",
+   "team": "DAL",
+   "first": 2001,
+   "last": 2006,
+   "raw_attempts": 177,
+   "attempts": 0.2,
+   "effect": 0.0979
+  },
+  {
+   "id": "00-0034941",
+   "name": "Mitch Wishnowsky",
+   "team": "SF",
+   "first": 2021,
+   "last": 2024,
+   "raw_attempts": 2,
+   "attempts": 0.8,
+   "effect": -6.4328
+  },
+  {
+   "id": "00-0000282",
+   "name": "Morten Andersen",
+   "team": "ATL",
+   "first": 2001,
+   "last": 2007,
+   "raw_attempts": 151,
+   "attempts": 0.2,
+   "effect": 0.1563
+  },
+  {
+   "id": "00-0031093",
+   "name": "Nate Freese",
+   "team": "DET",
+   "first": 2014,
+   "last": 2014,
+   "raw_attempts": 7,
+   "attempts": 0.2,
+   "effect": -3.9329
+  },
+  {
+   "id": "00-0022737",
+   "name": "Nate Kaeding",
+   "team": "MIA",
+   "first": 2004,
+   "last": 2012,
+   "raw_attempts": 225,
+   "attempts": 1.0,
+   "effect": 0.1151
+  },
+  {
+   "id": "00-0019676",
+   "name": "Neil Rackers",
+   "team": "HOU",
+   "first": 2001,
+   "last": 2011,
+   "raw_attempts": 323,
+   "attempts": 1.3,
+   "effect": -0.0187
+  },
+  {
+   "id": "00-0025565",
+   "name": "Nick Folk",
+   "team": "ATL",
+   "first": 2007,
+   "last": 2026,
+   "raw_attempts": 528,
+   "attempts": 94.5,
+   "effect": 0.3059
+  },
+  {
+   "id": "00-0023096",
+   "name": "Nick Novak",
+   "team": "LAC",
+   "first": 2005,
+   "last": 2017,
+   "raw_attempts": 231,
+   "attempts": 6.1,
+   "effect": -0.1456
+  },
+  {
+   "id": "00-0032584",
+   "name": "Nick Rose",
+   "team": "LAC",
+   "first": 2017,
+   "last": 2017,
+   "raw_attempts": 14,
+   "attempts": 0.8,
+   "effect": 0.2371
+  },
+  {
+   "id": "00-0037645",
+   "name": "Nick Sciba",
+   "team": "PIT",
+   "first": 2022,
+   "last": 2022,
+   "raw_attempts": 2,
+   "attempts": 0.6,
+   "effect": 1.0754
+  },
+  {
+   "id": "00-0021389",
+   "name": "Ola Kimrin",
+   "team": "WAS",
+   "first": 2004,
+   "last": 2004,
+   "raw_attempts": 10,
+   "attempts": 0.0,
+   "effect": -1.9462
+  },
+  {
+   "id": "00-0010373",
+   "name": "Olindo Mare",
+   "team": "CHI",
+   "first": 2001,
+   "last": 2012,
+   "raw_attempts": 303,
+   "attempts": 1.2,
+   "effect": -0.294
+  },
+  {
+   "id": "00-0020379",
+   "name": "Owen Pochman",
+   "team": "SF",
+   "first": 2001,
+   "last": 2003,
+   "raw_attempts": 17,
+   "attempts": 0.0,
+   "effect": -1.1539
+  },
+  {
+   "id": "00-0030626",
+   "name": "Patrick Murray",
+   "team": "TB",
+   "first": 2014,
+   "last": 2017,
+   "raw_attempts": 49,
+   "attempts": 2.2,
+   "effect": -0.1225
+  },
+  {
+   "id": "00-0019490",
+   "name": "Paul Edinger",
+   "team": "MIN",
+   "first": 2001,
+   "last": 2005,
+   "raw_attempts": 154,
+   "attempts": 0.2,
+   "effect": -0.1378
+  },
+  {
+   "id": "00-0004091",
+   "name": "Phil Dawson",
+   "team": "ARI",
+   "first": 2001,
+   "last": 2018,
+   "raw_attempts": 506,
+   "attempts": 8.5,
+   "effect": -0.0664
+  },
+  {
+   "id": "00-0029421",
+   "name": "Randy Bullock",
+   "team": "NYG",
+   "first": 2013,
+   "last": 2023,
+   "raw_attempts": 260,
+   "attempts": 29.8,
+   "effect": -0.1716
+  },
+  {
+   "id": "00-0019310",
+   "name": "Rian Lindell",
+   "team": "TB",
+   "first": 2001,
+   "last": 2013,
+   "raw_attempts": 360,
+   "attempts": 2.0,
+   "effect": -0.1096
+  },
+  {
+   "id": "00-0003762",
+   "name": "Richie Cunningham",
+   "team": "JAX",
+   "first": 2002,
+   "last": 2002,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 1.0165
+  },
+  {
+   "id": "00-0025681",
+   "name": "Ricky Schmitt",
+   "team": "SF",
+   "first": 2009,
+   "last": 2009,
+   "raw_attempts": 3,
+   "attempts": 0.0,
+   "effect": 1.1423
+  },
+  {
+   "id": "00-0036816",
+   "name": "Riley Patterson",
+   "team": "BAL",
+   "first": 2021,
+   "last": 2026,
+   "raw_attempts": 114,
+   "attempts": 56.0,
+   "effect": -0.3147
+  },
+  {
+   "id": "00-0020962",
+   "name": "Rob Bironas",
+   "team": "TEN",
+   "first": 2005,
+   "last": 2013,
+   "raw_attempts": 284,
+   "attempts": 2.2,
+   "effect": 0.2518
+  },
+  {
+   "id": "00-0023252",
+   "name": "Robbie Gould",
+   "team": "SF",
+   "first": 2005,
+   "last": 2022,
+   "raw_attempts": 546,
+   "attempts": 36.3,
+   "effect": 0.218
+  },
+  {
+   "id": "00-0033102",
+   "name": "Roberto Aguayo",
+   "team": "TB",
+   "first": 2016,
+   "last": 2016,
+   "raw_attempts": 31,
+   "attempts": 1.5,
+   "effect": -1.8337
+  },
+  {
+   "id": "00-0035849",
+   "name": "Rodrigo Blankenship",
+   "team": "ARI",
+   "first": 2020,
+   "last": 2022,
+   "raw_attempts": 58,
+   "attempts": 10.9,
+   "effect": -0.7058
+  },
+  {
+   "id": "00-0040279",
+   "name": "Ryan Fitzgerald",
+   "team": "CAR",
+   "first": 2025,
+   "last": 2026,
+   "raw_attempts": 47,
+   "attempts": 38.5,
+   "effect": 0.077
+  },
+  {
+   "id": "00-0010072",
+   "name": "Ryan Longwell",
+   "team": "MIN",
+   "first": 2001,
+   "last": 2011,
+   "raw_attempts": 316,
+   "attempts": 1.1,
+   "effect": 0.2156
+  },
+  {
+   "id": "00-0034648",
+   "name": "Ryan Santoso",
+   "team": "DET",
+   "first": 2021,
+   "last": 2021,
+   "raw_attempts": 5,
+   "attempts": 1.1,
+   "effect": -2.2441
+  },
+  {
+   "id": "00-0026968",
+   "name": "Ryan Succop",
+   "team": "TB",
+   "first": 2009,
+   "last": 2022,
+   "raw_attempts": 402,
+   "attempts": 34.9,
+   "effect": -0.2022
+  },
+  {
+   "id": "00-0033138",
+   "name": "Sam Ficken",
+   "team": "NYJ",
+   "first": 2017,
+   "last": 2020,
+   "raw_attempts": 50,
+   "attempts": 6.1,
+   "effect": -0.6288
+  },
+  {
+   "id": "00-0036436",
+   "name": "Sam Sloman",
+   "team": "TEN",
+   "first": 2020,
+   "last": 2020,
+   "raw_attempts": 13,
+   "attempts": 2.0,
+   "effect": -1.1884
+  },
+  {
+   "id": "00-0019646",
+   "name": "Sebastian Janikowski",
+   "team": "SEA",
+   "first": 2001,
+   "last": 2018,
+   "raw_attempts": 524,
+   "attempts": 8.4,
+   "effect": -0.0524
+  },
+  {
+   "id": "00-0031385",
+   "name": "Sergio Castillo",
+   "team": "NYJ",
+   "first": 2020,
+   "last": 2020,
+   "raw_attempts": 13,
+   "attempts": 2.0,
+   "effect": -1.5868
+  },
+  {
+   "id": "00-0021462",
+   "name": "Seth Marler",
+   "team": "JAX",
+   "first": 2003,
+   "last": 2003,
+   "raw_attempts": 33,
+   "attempts": 0.0,
+   "effect": -1.3161
+  },
+  {
+   "id": "00-0023728",
+   "name": "Shane Andrus",
+   "team": "SF",
+   "first": 2009,
+   "last": 2010,
+   "raw_attempts": 5,
+   "attempts": 0.0,
+   "effect": -2.4912
+  },
+  {
+   "id": "00-0023001",
+   "name": "Shaun Suisham",
+   "team": "PIT",
+   "first": 2005,
+   "last": 2014,
+   "raw_attempts": 268,
+   "attempts": 3.1,
+   "effect": 0.1479
+  },
+  {
+   "id": "00-0019536",
+   "name": "Shayne Graham",
+   "team": "ATL",
+   "first": 2001,
+   "last": 2015,
+   "raw_attempts": 341,
+   "attempts": 2.7,
+   "effect": 0.0718
+  },
+  {
+   "id": "00-0039576",
+   "name": "Spencer Shrader",
+   "team": "IND",
+   "first": 2024,
+   "last": 2026,
+   "raw_attempts": 44,
+   "attempts": 38.1,
+   "effect": 0.695
+  },
+  {
+   "id": "00-0024333",
+   "name": "Stephen Gostkowski",
+   "team": "TEN",
+   "first": 2006,
+   "last": 2020,
+   "raw_attempts": 500,
+   "attempts": 18.7,
+   "effect": -0.0529
+  },
+  {
+   "id": "00-0002975",
+   "name": "Steve Christie",
+   "team": "NYG",
+   "first": 2001,
+   "last": 2004,
+   "raw_attempts": 85,
+   "attempts": 0.1,
+   "effect": -0.2013
+  },
+  {
+   "id": "00-0025944",
+   "name": "Steven Hauschka",
+   "team": "JAX",
+   "first": 2008,
+   "last": 2020,
+   "raw_attempts": 334,
+   "attempts": 14.9,
+   "effect": -0.0066
+  },
+  {
+   "id": "00-0032669",
+   "name": "Taylor Bertolet",
+   "team": "LAC",
+   "first": 2022,
+   "last": 2022,
+   "raw_attempts": 3,
+   "attempts": 0.9,
+   "effect": 1.018
+  },
+  {
+   "id": "00-0026318",
+   "name": "Taylor Mehlhaff",
+   "team": "NO",
+   "first": 2008,
+   "last": 2008,
+   "raw_attempts": 4,
+   "attempts": 0.0,
+   "effect": -2.087
+  },
+  {
+   "id": "00-0036459",
+   "name": "Taylor Russolino",
+   "team": "DEN",
+   "first": 2020,
+   "last": 2020,
+   "raw_attempts": 1,
+   "attempts": 0.2,
+   "effect": -2.9125
+  },
+  {
+   "id": "00-0021052",
+   "name": "Tim Duncan",
+   "team": "ARI",
+   "first": 2003,
+   "last": 2003,
+   "raw_attempts": 10,
+   "attempts": 0.0,
+   "effect": -1.5987
+  },
+  {
+   "id": "00-0018949",
+   "name": "Tim Seder",
+   "team": "JAX",
+   "first": 2001,
+   "last": 2002,
+   "raw_attempts": 29,
+   "attempts": 0.0,
+   "effect": -1.1612
+  },
+  {
+   "id": "00-0020677",
+   "name": "Todd France",
+   "team": "TB",
+   "first": 2005,
+   "last": 2005,
+   "raw_attempts": 9,
+   "attempts": 0.0,
+   "effect": 1.2673
+  },
+  {
+   "id": "00-0012875",
+   "name": "Todd Peterson",
+   "team": "ATL",
+   "first": 2001,
+   "last": 2005,
+   "raw_attempts": 118,
+   "attempts": 0.1,
+   "effect": -0.1425
+  },
+  {
+   "id": "00-0014377",
+   "name": "Todd Sauerbrun",
+   "team": "CAR",
+   "first": 2004,
+   "last": 2004,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 1.1053
+  },
+  {
+   "id": "00-0031112",
+   "name": "Travis Coons",
+   "team": "LAC",
+   "first": 2015,
+   "last": 2017,
+   "raw_attempts": 40,
+   "attempts": 1.6,
+   "effect": 0.5138
+  },
+  {
+   "id": "00-0040899",
+   "name": "Trey Smack",
+   "team": "GB",
+   "first": 2026,
+   "last": 2026,
+   "raw_attempts": 21,
+   "attempts": 19.0,
+   "effect": -0.8339
+  },
+  {
+   "id": "00-0034909",
+   "name": "Tristan Vizcaino",
+   "team": "ARI",
+   "first": 2020,
+   "last": 2022,
+   "raw_attempts": 12,
+   "attempts": 2.7,
+   "effect": 0.0156
+  },
+  {
+   "id": "00-0031543",
+   "name": "Ty Long",
+   "team": "LAC",
+   "first": 2019,
+   "last": 2019,
+   "raw_attempts": 9,
+   "attempts": 1.1,
+   "effect": -0.5519
+  },
+  {
+   "id": "00-0036162",
+   "name": "Tyler Bass",
+   "team": "BUF",
+   "first": 2020,
+   "last": 2026,
+   "raw_attempts": 198,
+   "attempts": 76.1,
+   "effect": 0.1701
+  },
+  {
+   "id": "00-0040074",
+   "name": "Tyler Loop",
+   "team": "BAL",
+   "first": 2025,
+   "last": 2026,
+   "raw_attempts": 51,
+   "attempts": 41.2,
+   "effect": -0.3225
+  },
+  {
+   "id": "00-0013699",
+   "name": "Wade Richey",
+   "team": "BAL",
+   "first": 2001,
+   "last": 2003,
+   "raw_attempts": 34,
+   "attempts": 0.0,
+   "effect": -1.3354
+  },
+  {
+   "id": "00-0022427",
+   "name": "Wes Welker",
+   "team": "MIA",
+   "first": 2004,
+   "last": 2004,
+   "raw_attempts": 1,
+   "attempts": 0.0,
+   "effect": 1.0487
+  },
+  {
+   "id": "00-0032569",
+   "name": "Wil Lutz",
+   "team": "DEN",
+   "first": 2016,
+   "last": 2026,
+   "raw_attempts": 336,
+   "attempts": 103.8,
+   "effect": -0.0795
+  },
+  {
+   "id": "00-0039404",
+   "name": "Will Reichard",
+   "team": "MIN",
+   "first": 2024,
+   "last": 2026,
+   "raw_attempts": 91,
+   "attempts": 66.9,
+   "effect": 0.5596
+  },
+  {
+   "id": "00-0033702",
+   "name": "Younghoe Koo",
+   "team": "NYG",
+   "first": 2017,
+   "last": 2025,
+   "raw_attempts": 217,
+   "attempts": 66.6,
+   "effect": -0.3592
+  },
+  {
+   "id": "00-0031092",
+   "name": "Zach Hocker",
+   "team": "LA",
+   "first": 2015,
+   "last": 2015,
+   "raw_attempts": 14,
+   "attempts": 0.5,
+   "effect": -1.9341
+  },
+  {
+   "id": "00-0033862",
+   "name": "Zane Gonzalez",
+   "team": "MIA",
+   "first": 2017,
+   "last": 2026,
+   "raw_attempts": 160,
+   "attempts": 48.1,
+   "effect": -0.2275
+  }
+ ],
+ "stadiums": [
+  {
+   "id": "DAL00",
+   "name": "AT&T Stadium",
+   "team": "DAL",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "PIT00",
+   "name": "Acrisure Stadium",
+   "team": "PIT",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "VEG00",
+   "name": "Allegiant Stadium",
+   "team": "LV",
+   "roof": "in",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "KAN00",
+   "name": "Arrowhead Stadium",
+   "team": "KC",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "CAR00",
+   "name": "Bank of America Stadium",
+   "team": "CAR",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "NOR00",
+   "name": "Caesars Superdome",
+   "team": "NO",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "DEN00",
+   "name": "Empower Field at Mile High",
+   "team": "DEN",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 1,
+   "retractable": false
+  },
+  {
+   "id": "DET00",
+   "name": "Ford Field",
+   "team": "DET",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "BOS00",
+   "name": "Gillette Stadium",
+   "team": "NE",
+   "roof": "out",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "MIA00",
+   "name": "Hard Rock Stadium",
+   "team": "MIA",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "BUF00",
+   "name": "Highmark Stadium",
+   "team": "BUF",
+   "roof": "out",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "CLE00",
+   "name": "Huntington Bank Field",
+   "team": "CLE",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "GNB00",
+   "name": "Lambeau Field",
+   "team": "GB",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "SFO01",
+   "name": "Levi's\u00ae Stadium",
+   "team": "SF",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "PHI00",
+   "name": "Lincoln Financial Field",
+   "team": "PHI",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "IND00",
+   "name": "Lucas Oil Stadium",
+   "team": "IND",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": true
+  },
+  {
+   "id": "SEA00",
+   "name": "Lumen Field",
+   "team": "SEA",
+   "roof": "out",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "BAL00",
+   "name": "M&T Bank Stadium",
+   "team": "BAL",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "ATL97",
+   "name": "Mercedes-Benz Stadium",
+   "team": "ATL",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": true
+  },
+  {
+   "id": "NYC01",
+   "name": "MetLife Stadium",
+   "team": "NYG",
+   "roof": "out",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "NAS00",
+   "name": "Nissan Stadium",
+   "team": "TEN",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "WAS00",
+   "name": "Northwest Stadium",
+   "team": "WAS",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "CIN00",
+   "name": "Paycor Stadium",
+   "team": "CIN",
+   "roof": "out",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "TAM00",
+   "name": "Raymond James Stadium",
+   "team": "TB",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "HOU00",
+   "name": "Reliant Stadium",
+   "team": "HOU",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": true
+  },
+  {
+   "id": "LAX01",
+   "name": "SoFi Stadium",
+   "team": "LAC",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "CHI98",
+   "name": "Soldier Field",
+   "team": "CHI",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "PHO00",
+   "name": "State Farm Stadium",
+   "team": "ARI",
+   "roof": "in",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": true
+  },
+  {
+   "id": "JAX00",
+   "name": "Tottenham Hotspur Stadium",
+   "team": "JAX",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "LON02",
+   "name": "Tottenham Hotspur Stadium",
+   "team": "WAS",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "MIN01",
+   "name": "U.S. Bank Stadium",
+   "team": "MIN",
+   "roof": "in",
+   "surf": "turf",
+   "alt": 0,
+   "retractable": false
+  },
+  {
+   "id": "LON00",
+   "name": "Wembley Stadium",
+   "team": "JAX",
+   "roof": "out",
+   "surf": "grass",
+   "alt": 0,
+   "retractable": false
+  }
+ ]
+}
